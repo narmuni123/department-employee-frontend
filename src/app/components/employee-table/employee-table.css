@@ -1,0 +1,17 @@
+.employee-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.employee-row:hover {
+  background-color: #f8f9fa;
+}
+
+.table-responsive {
+  margin-top: 1rem;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}

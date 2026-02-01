@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Department Employee Lookup</h5>
+        </div>
+        <div class="card-body">
+          <label for="departmentIdInput" class="form-label">Department ID</label>
+          <div class="input-group mb-3">
+            <input 
+              type="text" 
+              id="departmentIdInput"
+              class="form-control" 
+              placeholder="Enter Department ID" 
+              [(ngModel)]="departmentId"
+              aria-label="Department ID"
+              aria-describedby="fetchButton">
+            <button 
+              class="btn btn-primary" 
+              type="button" 
+              id="fetchButton"
+              (click)="onFetchEmployees()">
+              Fetch Employees
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4" *ngIf="selectedDepartmentId !== null">
+    <div class="col-12">
+      <app-employee-table [departmentId]="selectedDepartmentId"></app-employee-table>
+    </div>
+  </div>
+</div>

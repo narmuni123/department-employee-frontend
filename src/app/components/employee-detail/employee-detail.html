@@ -1,0 +1,138 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">Employee Details</h4>
+          <a routerLink="/" class="btn btn-outline-secondary btn-sm">
+            &larr; Back
+          </a>
+        </div>
+        <div class="card-body">
+          <!-- Loading Indicator -->
+          @if (loading) {
+            <div class="text-center py-4">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-2 text-muted">Loading employee details...</p>
+            </div>
+          }
+
+          <!-- Error Message -->
+          @if (error && !loading) {
+            <div class="alert alert-danger" role="alert">
+              <strong>Error:</strong> {{ error }}
+            </div>
+            @if (error === 'Employee not found') {
+              <div class="text-center">
+                <p class="text-muted">The requested employee could not be found.</p>
+                <a routerLink="/" class="btn btn-primary">Return to Home</a>
+              </div>
+            }
+          }
+
+          <!-- Employee Details Form -->
+          @if (employee && !loading) {
+            <form (ngSubmit)="onSave()">
+              <div class="mb-3">
+                <label for="firstName" class="form-label">First Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="firstName"
+                  [(ngModel)]="employee.firstName"
+                  name="firstName"
+                  [readonly]="!isEditing"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="lastName"
+                  [(ngModel)]="employee.lastName"
+                  name="lastName"
+                  [readonly]="!isEditing"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  [(ngModel)]="employee.email"
+                  name="email"
+                  [readonly]="!isEditing"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="departmentId" class="form-label">Department ID</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="departmentId"
+                  [(ngModel)]="employee.departmentId"
+                  name="departmentId"
+                  [readonly]="!isEditing"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="position" class="form-label">Position</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="position"
+                  [(ngModel)]="employee.position"
+                  name="position"
+                  [readonly]="!isEditing"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="salary" class="form-label">Salary</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="salary"
+                  [(ngModel)]="employee.salary"
+                  name="salary"
+                  [readonly]="!isEditing"
+                />
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex gap-2 mt-4">
+                @if (!isEditing) {
+                  <button type="button" class="btn btn-primary" (click)="onEdit()">
+                    Edit
+                  </button>
+                  <button type="button" class="btn btn-danger" (click)="onDelete()">
+                    Delete
+                  </button>
+                } @else {
+                  <button type="submit" class="btn btn-success">
+                    Save
+                  </button>
+                  <button type="button" class="btn btn-secondary" (click)="onCancel()">
+                    Cancel
+                  </button>
+                }
+              </div>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
